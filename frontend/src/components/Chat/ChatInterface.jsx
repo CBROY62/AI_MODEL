@@ -4,10 +4,12 @@ import { useChat } from '../../context/ChatContext';
 import MessageList from './MessageList';
 import InputBox from './InputBox';
 import Sidebar from './Sidebar';
+import AvatarOverlay from '../3D/AvatarOverlay';
 
 const ChatInterface = () => {
   const { messages, streaming, sendMessage } = useChat();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isAvatarVisible, setIsAvatarVisible] = useState(false);
 
   return (
     <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
@@ -41,8 +43,20 @@ const ChatInterface = () => {
         <InputBox
           onSendMessage={sendMessage}
           disabled={streaming}
+          onShowAvatar={() => setIsAvatarVisible(true)}
+          isAvatarVisible={isAvatarVisible}
         />
       </div>
+
+      {/* 3D Avatar Overlay */}
+      <AvatarOverlay
+        isOpen={isAvatarVisible}
+        onClose={() => setIsAvatarVisible(false)}
+        onAvatarReady={() => {
+          // Avatar is ready and has finished speaking
+          console.log('Avatar ready for interaction');
+        }}
+      />
     </div>
   );
 };
